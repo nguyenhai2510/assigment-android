@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/qlsv_background" android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        app:navigationIcon="@drawable/ic_arrow_back" app:title="Chi tiết điểm thi" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:id="@+id/content" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:padding="24dp" android:visibility="gone">
+                <TextView android:id="@+id/tvStudent" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/qlsv_text"
+                    android:textSize="22sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvSubject" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:textColor="@color/qlsv_primary" android:textSize="16sp" />
+                <TextView android:id="@+id/tvFirst" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="28dp"
+                    android:textColor="@color/qlsv_text" android:textSize="18sp" />
+                <TextView android:id="@+id/tvSecond" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                    android:textColor="@color/qlsv_text" android:textSize="18sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnEdit"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:layout_marginTop="32dp" android:enabled="false"
+                    android:text="Sửa điểm thi" android:textAllCaps="false" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnDelete"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:layout_marginTop="12dp" android:enabled="false"
+                    android:text="Xóa điểm thi" android:textAllCaps="false"
+                    android:textColor="@color/qlsv_danger" app:strokeColor="@color/qlsv_danger" />
+            </LinearLayout>
+        </ScrollView>
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" />
+        <LinearLayout android:id="@+id/errorPanel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_gravity="center"
+            android:orientation="vertical" android:gravity="center" android:padding="24dp"
+            android:visibility="gone">
+            <TextView android:id="@+id/tvError" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:gravity="center"
+                android:textColor="@color/qlsv_text" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRetry"
+                android:layout_width="wrap_content" android:layout_height="48dp"
+                android:layout_marginTop="16dp" android:text="Thử lại" android:textAllCaps="false" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

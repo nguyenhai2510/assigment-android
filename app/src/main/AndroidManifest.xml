@@ -12,9 +12,30 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
         android:theme="@style/Theme.Qlsv">
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ChangePasswordActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AccountListActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".EditContactActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".RecordFormActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SubjectFormActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SubjectDetailActivity" android:exported="false" />
+        <activity android:name=".GradeFormActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".GradeDetailActivity" android:exported="false" />
+        <activity android:name=".AssignmentFormActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AssignmentDetailActivity" android:exported="false" />
+        <activity android:name=".TeacherDetailActivity" android:exported="false" />
+        <activity android:name=".TeacherListActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".StudentDetailActivity" android:exported="false" />
+        <activity android:name=".StudentListActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ModuleListActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

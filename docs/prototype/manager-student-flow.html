@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QLSV · Bản mẫu Manager · Phương án A</title>
+  <style>
+    :root { font-family: Roboto, "Segoe UI", Arial, sans-serif; color: #17243a; background: #e7edf5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .workbench { padding: 28px; }
+    .intro { max-width: 980px; margin: 0 auto 24px; }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    .intro p { margin: 0; color: #53657e; line-height: 1.5; }
+    .flow { display: flex; gap: 28px; overflow-x: auto; align-items: start; padding: 0 max(0px, calc((100vw - 1684px) / 2)) 28px; scroll-snap-type: x proximity; }
+    .stage { flex: 0 0 393px; scroll-snap-align: center; }
+    .stage h2 { margin: 0 0 12px; font-size: 18px; }
+    .phone { width: 393px; height: 851px; overflow: hidden; background: #f7f9fc; border: 1px solid #c9d3e1; border-radius: 32px; box-shadow: 0 18px 40px #1d355522; position: relative; }
+    .status { height: 42px; padding: 12px 22px 0; font-size: 13px; font-weight: 700; }
+    .screen { padding: 12px 24px 0; }
+    .brand { color: #175cd3; font-size: 28px; font-weight: 700; margin: 0 0 28px; }
+    .greeting { font-size: 23px; font-weight: 700; margin: 0 0 5px; }
+    .muted { color: #65758b; }
+    .subtitle { font-size: 14px; margin: 0; }
+    .module-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 46px; }
+    .module { text-align: left; min-height: 100px; border: 0; border-radius: 18px; background: #fff; padding: 18px 15px; color: #17243a; }
+    .module strong, .module span { display: block; }
+    .module strong { font-size: 17px; }
+    .module span { margin-top: 18px; font-size: 12px; color: #65758b; }
+    .module:hover, .record:hover { outline: 2px solid #175cd3; }
+    .account { margin-top: 79px; background: #eef4ff; border-radius: 16px; padding: 17px 16px; min-height: 88px; }
+    .account strong { display: block; margin-bottom: 14px; }
+    .account span { color: #175cd3; font-size: 14px; }
+    .toolbar { display: flex; align-items: center; gap: 22px; margin: 4px 0 7px; }
+    .back { border: 0; background: none; color: #175cd3; min-width: 48px; min-height: 48px; font-size: 30px; line-height: 1; text-align: left; padding: 0; }
+    .toolbar h3 { font-size: 26px; margin: 0; }
+    .field { margin-top: 32px; }
+    .field label { display: block; font-size: 13px; color: #65758b; margin-bottom: 8px; }
+    .field input { width: 100%; height: 52px; border: 1px solid #c9d3e1; border-radius: 12px; padding: 0 15px; color: #17243a; background: #fff; font-size: 16px; }
+    .field input:focus { outline: 2px solid #175cd3; outline-offset: 2px; }
+    .primary { width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #175cd3; color: #fff; font-size: 16px; font-weight: 700; }
+    .secondary { width: 100%; min-height: 48px; border: 1px solid #cfdaeb; border-radius: 14px; background: #fff; color: #175cd3; font-size: 16px; font-weight: 700; }
+    .add { margin-top: 16px; }
+    .section-label { color: #65758b; font-size: 12px; font-weight: 700; letter-spacing: .05em; margin: 22px 0 13px; }
+    .record { display: block; width: 100%; min-height: 76px; text-align: left; border: 0; border-radius: 14px; background: #fff; padding: 10px 14px; margin-bottom: 10px; color: #17243a; }
+    .record .id { display: block; color: #175cd3; font-size: 13px; font-weight: 700; }
+    .record strong { display: block; margin: 3px 0; font-size: 16px; }
+    .record small { color: #65758b; }
+    .count { color: #65758b; font-size: 13px; margin-top: 10px; }
+    .identity { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding: 20px 16px; background: #fff; border-radius: 18px; }
+    .avatar { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: #eef4ff; color: #175cd3; font-size: 21px; font-weight: 700; }
+    .identity strong, .identity span { display: block; }
+    .identity strong { font-size: 20px; }
+    .identity span { margin-top: 5px; font-size: 14px; }
+    .info { background: #fff; border-radius: 16px; padding: 14px 16px; }
+    .info dl { margin: 0; }
+    .info dt { color: #65758b; font-size: 13px; margin-top: 5px; }
+    .info dd { margin: 4px 0 16px; font-size: 16px; font-weight: 700; }
+    .info dd:last-child { margin-bottom: 0; }
+    .bottom { position: absolute; left: 24px; right: 24px; bottom: 74px; }
+    .bottom .secondary { margin-top: 12px; }
+    .footnote { position: absolute; left: 24px; bottom: 35px; color: #65758b; font-size: 12px; }
+    .readonly { margin-top: 32px; background: #eef4ff; border-radius: 16px; padding: 20px 16px; }
+    .readonly strong, .readonly span { display: block; }
+    .readonly strong { font-size: 19px; }
+    .readonly span { color: #65758b; margin-top: 12px; font-size: 14px; }
+    .edit-fields { margin-top: 36px; }
+    .edit-fields .field { margin-top: 16px; }
+    .helper { color: #65758b; font-size: 13px; margin-top: 18px; }
+    .notice { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); border-radius: 12px; padding: 12px 20px; color: #fff; background: #17243a; box-shadow: 0 10px 28px #1d355544; display: none; }
+    .notice.show { display: block; }
+    @media (max-width: 600px) { .workbench { padding: 14px 0; } .intro { padding: 0 18px; } .flow { padding-left: max(0px, calc((100vw - 393px) / 2)); } }
+  </style>
+</head>
+<body>
+  <main class="workbench">
+    <div class="intro">
+      <h1>QLSV · Manager · Phương án A</h1>
+      <p>Bản mẫu giao diện Pixel 5. Luồng: các chức năng → tìm sinh viên → xem hồ sơ → sửa liên hệ. Dữ liệu dưới đây chỉ để minh họa; không kết nối API.</p>
+    </div>
+    <div class="flow">
+      <section class="stage" id="manager"><h2>1. Các chức năng</h2><div class="phone"><div class="status">9:41</div><div class="screen">
+        <div class="brand">QLSV</div><p class="greeting">Xin chào, Manager</p><p class="subtitle muted">Chọn chức năng để bắt đầu</p>
+        <div class="module-grid">
+          <button class="module" type="button"><strong>Giáo viên</strong><span>Hồ sơ và ảnh</span></button>
+          <button class="module" type="button"><strong>Lớp</strong><span>Chủ nhiệm</span></button>
+          <button class="module" type="button" data-target="students"><strong>Sinh viên</strong><span>Hồ sơ</span></button>
+          <button class="module" type="button"><strong>Môn học</strong><span>Danh mục</span></button>
+          <button class="module" type="button"><strong>Điểm thi</strong><span>Lần 1 và lần 2</span></button>
+          <button class="module" type="button"><strong>Phân công</strong><span>Giảng dạy</span></button>
+        </div>
+        <div class="account"><strong>Tài khoản Manager</strong><span>Đổi mật khẩu &nbsp;·&nbsp; Đăng xuất</span></div>
+      </div></div></section>
+      <section class="stage" id="students"><h2>2. Tìm sinh viên</h2><div class="phone"><div class="status">9:41</div><div class="screen">
+        <div class="toolbar"><button class="back" type="button" data-target="manager" aria-label="Về các chức năng">‹</button><h3>Sinh viên</h3></div><p class="subtitle muted">Hồ sơ sinh viên</p>
+        <div class="field"><label for="student-search">Tìm theo mã hoặc tên</label><input id="student-search" type="search" value="Nguyễn An" autocomplete="off"></div>
+        <button class="primary add" type="button">Thêm sinh viên</button><p class="section-label">DANH SÁCH</p>
+        <div id="student-results"><button class="record" type="button" data-target="profile"><span class="id">SV001</span><strong>Nguyễn An</strong><small>CNTT01</small></button></div>
+        <p class="count" id="result-count">1 kết quả phù hợp</p>
+      </div><span class="footnote">Bản mẫu · dữ liệu minh họa</span></div></section>
+      <section class="stage" id="profile"><h2>3. Xem hồ sơ</h2><div class="phone"><div class="status">9:41</div><div class="screen">
+        <div class="toolbar"><button class="back" type="button" data-target="students" aria-label="Về danh sách sinh viên">‹</button><h3>Hồ sơ sinh viên</h3></div><p class="subtitle muted">Sinh viên / Hồ sơ</p>
+        <div class="identity"><div class="avatar" aria-hidden="true">NA</div><div><strong>Nguyễn An</strong><span style="color:#175cd3;font-weight:700">SV001</span><span class="muted">CNTT01</span></div></div>
+        <p class="section-label">THÔNG TIN HỌC TẬP</p><div class="info"><dl><dt>Họ và tên</dt><dd>Nguyễn An</dd><dt>Lớp</dt><dd>CNTT01</dd></dl></div>
+        <p class="section-label">THÔNG TIN LIÊN HỆ</p><div class="info"><dl><dt>Số điện thoại</dt><dd id="profile-phone">0912 345 678</dd><dt>Email</dt><dd id="profile-email">sv001@truong.edu.vn</dd></dl></div>
+      </div><div class="bottom"><button class="primary" type="button" data-target="edit">Sửa thông tin liên hệ</button></div><span class="footnote">Bản mẫu · dữ liệu minh họa</span></div></section>
+      <section class="stage" id="edit"><h2>4. Sửa liên hệ</h2><div class="phone"><div class="status">9:41</div><div class="screen">
+        <div class="toolbar"><button class="back" type="button" data-target="profile" aria-label="Về hồ sơ sinh viên">‹</button><h3>Sửa liên hệ</h3></div><p class="subtitle muted">Sinh viên / SV001 / Chỉnh sửa</p>
+        <div class="readonly"><strong>Nguyễn An</strong><span>SV001 &nbsp;·&nbsp; CNTT01</span></div>
+        <div class="edit-fields"><p class="section-label">THÔNG TIN LIÊN HỆ</p><div class="field"><label for="edit-phone">Số điện thoại</label><input id="edit-phone" type="tel" value="0912 345 678"></div><div class="field"><label for="edit-email">Email</label><input id="edit-email" type="email" value="sv001@truong.edu.vn"></div></div>
+        <p class="helper">Kiểm tra thông tin trước khi lưu.</p>
+      </div><div class="bottom"><button class="primary" id="save" type="button">Lưu thay đổi</button><button class="secondary" type="button" data-target="profile">Hủy</button></div><span class="footnote">Bản mẫu · dữ liệu minh họa</span></div></section>
+    </div>
+  </main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script>
+    const records = [{id:'SV001',name:'Nguyễn An',className:'CNTT01'},{id:'SV002',name:'Trần Bình',className:'CNTT01'},{id:'SV003',name:'Lê Chi',className:'CNTT02'}];
+    function go(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'}); }
+    function notice(message) { const el=document.getElementById('notice'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2500); }
+    document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.target)));
+    document.querySelectorAll('.module:not([data-target]), .add').forEach(button=>button.addEventListener('click',()=>notice('Màn này nằm ngoài luồng xem thử hiện tại.')));
+    document.getElementById('student-search').addEventListener('input',event=>{
+      const q=event.target.value.trim().toLocaleLowerCase('vi'); const matched=records.filter(r=>(r.id+' '+r.name).toLocaleLowerCase('vi').includes(q));
+      document.getElementById('student-results').innerHTML=matched.map(r=>'<button class="record" type="button" data-target="profile"><span class="id">'+r.id+'</span><strong>'+r.name+'</strong><small>'+r.className+'</small></button>').join('');
+      document.getElementById('result-count').textContent=matched.length+' kết quả phù hợp';
+      document.querySelectorAll('#student-results [data-target]').forEach(b=>b.addEventListener('click',()=>go('profile')));
+    });
+    document.getElementById('save').addEventListener('click',()=>{
+      const phone=document.getElementById('edit-phone').value.trim(),email=document.getElementById('edit-email').value.trim();
+      if(!phone || !email || !document.getElementById('edit-email').checkValidity()){notice('Vui lòng nhập số điện thoại và email hợp lệ.');return;}
+      document.getElementById('profile-phone').textContent=phone;document.getElementById('profile-email').textContent=email;go('profile');notice('Đã cập nhật trong bản mẫu.');
+    });
+  </script>
+</body>
+</html>

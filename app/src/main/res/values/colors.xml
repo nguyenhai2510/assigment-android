@@ -2,4 +2,11 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="qlsv_primary">#175CD3</color>
+    <color name="qlsv_text">#17243A</color>
+    <color name="qlsv_muted">#65758B</color>
+    <color name="qlsv_background">#F7F9FC</color>
+    <color name="qlsv_soft_blue">#EEF4FF</color>
+    <color name="qlsv_border">#CFDAEB</color>
+    <color name="qlsv_danger">#B42318</color>
 </resources>
