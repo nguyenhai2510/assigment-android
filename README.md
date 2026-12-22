@@ -2,6 +2,8 @@
 
 Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giảng viên cung cấp. Mục tiêu nộp **project Android Studio trước 23/12/2026**. Ứng dụng viết bằng **Java**, giao diện **XML/ViewBinding**, cấu hình Gradle dùng **Kotlin DSL**.
 
+> **Tài liệu dự án:** [Bắt đầu tại đây](docs/README.md) để đọc SRD, SDD, quy trình phát triển theo đặc tả và thông tin tiếp nối.
+
 > **Đọc tiến độ trước khi làm việc:** [Kế hoạch và nhật ký sprint](docs/PROJECT_PLAN.md). File này ghi việc đã làm, việc đang làm, blocker, quyết định và bằng chứng kiểm thử. AI làm việc trong repo cũng cần đọc [AGENTS.md](AGENTS.md).
 
 ## Hiện trạng

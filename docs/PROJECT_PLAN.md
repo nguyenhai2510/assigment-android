@@ -1,8 +1,10 @@
 # Kế hoạch và tiến độ Android QLSV
 
-> Cập nhật lần cuối: 2026-12-11 · Mốc nộp: 2026-12-23 · Phạm vi nộp: project Android Studio.
+> Cập nhật lần cuối: 2026-12-22 (tài liệu; trạng thái triển khai giữ theo bằng chứng 11/12) · Mốc nộp: 2026-12-23 · Phạm vi nộp: project Android Studio.
 
 ## Đọc trước khi tiếp tục
+
+- **Bộ tài liệu mới (22/12/2026):** [mục lục](README.md), [SRD](SRD.md), [SDD](SDD.md), [quy trình theo đặc tả](SPEC_DRIVEN_WORKFLOW.md), [tiếp nối](CONTINUATION.md). Tài liệu mô tả hiện trạng; không bổ sung chức năng Android hay bằng chứng chạy mới.
 
 - **Việc đang tập trung:** Sprint 1–5 đã hoàn thành; project Android Studio sẵn sàng bàn giao theo phạm vi đã chốt.
 - **Bước kế tiếp:** nộp project Android Studio từ nhánh `main` trước hạn 23/12/2026; mở thư mục gốc và để Gradle sync khi chuyển sang máy khác.

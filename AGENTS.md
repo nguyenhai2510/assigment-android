@@ -4,7 +4,7 @@ This repository contains the QLSV Android Studio application. App source code is
 
 ## Project state and handoff
 
-Before changing the app, read `README.md` and `docs/PROJECT_PLAN.md`. Use the plan's current focus, dependencies, and acceptance criteria to choose work. When a subsprint starts, finishes, or becomes blocked, update its status, evidence, next step, and the overall sprint status in that file during the same task. Mark work complete only after its stated verification succeeds.
+Before changing the app, read `README.md`, `docs/README.md`, and `docs/PROJECT_PLAN.md`. Use the plan's current focus, dependencies, and acceptance criteria to choose work. When a subsprint starts, finishes, or becomes blocked, update its status, evidence, next step, and the overall sprint status in that file during the same task. Mark work complete only after its stated verification succeeds.
 
 ## Agent skills
 
@@ -23,3 +23,7 @@ Use a single-context glossary at the repository root and architecture decisions 
 ### UI/UX
 
 For Android screen design, interaction, accessibility, or visual review, read `.agents/skills/ui-ux-pro-max/SKILL.md` and use its local search scripts. Apply guidance to this project's Java/XML UI and Pixel 5 prototype.
+
+## Requirements and design
+
+For a feature or role change, follow docs/SPEC_DRIVEN_WORKFLOW.md: update docs/SRD.md, docs/SDD.md, API contract, code, verification evidence and sprint status as applicable. Read docs/CONTINUATION.md when taking over from another session. Keep mock, API-live and device-live evidence distinct.
