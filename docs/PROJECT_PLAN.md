@@ -1,11 +1,11 @@
 # Kế hoạch và tiến độ Android QLSV
 
-> Cập nhật lần cuối: 2026-12-10 · Mốc nộp: 2026-12-23 · Phạm vi nộp: project Android Studio.
+> Cập nhật lần cuối: 2026-12-11 · Mốc nộp: 2026-12-23 · Phạm vi nộp: project Android Studio.
 
 ## Đọc trước khi tiếp tục
 
-- **Việc đang tập trung:** Sprint 5.2–5.3 — chờ tài khoản Manager hợp lệ để xác minh luồng live và chốt bàn giao.
-- **Bước kế tiếp:** xin lại hoặc đặt lại thông tin đăng nhập Manager với giảng viên; sau đó chạy luồng live trên Pixel 5, cập nhật bằng chứng và đóng các issue còn mở.
+- **Việc đang tập trung:** Sprint 5.2–5.3 — người dùng xác nhận tài khoản Manager đăng nhập được; cần kiểm thử lại luồng live và chốt bàn giao.
+- **Bước kế tiếp:** chạy luồng Manager với API thật trên Pixel 5, ghi kết quả từng thao tác, sau đó kiểm tra build và đóng các issue khi đủ bằng chứng.
 - **Nguồn yêu cầu:** `D:/Download/Tài liệu đặc tả kỹ thuật QLSV_V3.docx` và [Swagger API](https://nguyenminhquang-001-site1.gtempurl.com/swagger/index.html). Khi khác nhau, kiểm tra hành vi API hiện tại và ghi quyết định tại đây.
 - **Không đưa thông tin đăng nhập hoặc JWT vào repository.** Admin/User chưa có tài khoản để kiểm thử trên server thật; kiểm thử live CRUD/avatar cần đăng nhập Manager trực tiếp trên máy ảo.
 
@@ -21,7 +21,7 @@
 | API của thầy | Đã đối chiếu và thử Manager | `/swagger/v1/swagger.json` HTTP 200, 20 path/36 operation. Ngày 2026-12-09, CRUD Sinh viên/Giáo viên, tạo/xóa Lớp, phân công GVCN và upload hai avatar trên bản ghi tạm đều trả 2xx; dọn bản ghi rồi GET hồ sơ trả 404. Đây là kiểm thử API trực tiếp, chưa chứng minh toàn bộ thao tác UI mutation trên Pixel 5. |
 | Build Android hiện tại | Thành công trên Pixel 5 | `clean :app:assembleDebug :app:testDebugUnitTest` BUILD SUCCESSFUL (41 task thực thi, 23 unit test); `:app:connectedDebugAndroidTest` BUILD SUCCESSFUL (25 Android test, Pixel 5) ngày 2026-12-10. |
 
-Các thay đổi chưa commit đã có trong working tree. AI tiếp theo cần xem `git status` và giữ nguyên những thay đổi không thuộc subsprint mình làm.
+AI tiếp theo cần xem `git status` trước khi sửa và giữ nguyên những thay đổi không thuộc subsprint mình làm.
 
 ## Tổng thể sprint
 
@@ -31,7 +31,7 @@ Các thay đổi chưa commit đã có trong working tree. AI tiếp theo cần 
 | 2. Đăng nhập và Manager | Đăng nhập thật, hub A, luồng Sinh viên đầu tiên | Hoàn thành | [#2](https://github.com/nguyenhai2510/assigment-android/issues/2) |
 | 3. Hồ sơ và lớp | Sinh viên, Giáo viên, Lớp theo quyền Manager | Hoàn thành | [#3](https://github.com/nguyenhai2510/assigment-android/issues/3) |
 | 4. Học vụ | Môn học, Điểm thi, Phân công giảng dạy | Hoàn thành | [#4](https://github.com/nguyenhai2510/assigment-android/issues/4) |
-| 5. Phân quyền và bàn giao | Admin/User, kiểm thử, project nộp | Bị chặn | [#5](https://github.com/nguyenhai2510/assigment-android/issues/5): chờ đăng nhập Manager live cho 5.2. |
+| 5. Phân quyền và bàn giao | Admin/User, kiểm thử, project nộp | Đang làm | [#5](https://github.com/nguyenhai2510/assigment-android/issues/5): cần xác minh luồng Manager live cho 5.2 và kiểm tra bàn giao 5.3. |
 
 ## Chi tiết subsprint
 
@@ -52,8 +52,8 @@ Các thay đổi chưa commit đã có trong working tree. AI tiếp theo cần 
 | **4.2** | Điểm thi: danh sách và CRUD; cặp `maSV`–`maMH` xác định bản ghi khi xem/sửa/xóa. | 3.1, 4.1 | Hoàn thành | [#16](https://github.com/nguyenhai2510/assigment-android/issues/16); `ModuleListActivity` mở danh sách/chi tiết; `GradeFormActivity` chọn Sinh viên/Môn học từ API, lưu điểm nullable, khóa cặp mã khi sửa, xóa có xác nhận. MockWebServer kiểm tra 5 endpoint, cặp route, body/Bearer/null/404. `:app:testDebugUnitTest :app:assembleDebug :app:connectedDebugAndroidTest` BUILD SUCCESSFUL (19 unit + 22 Android test, Pixel 5). Chưa kiểm thử live do đăng nhập Manager bị từ chối trong lần thử 4.1. |
 | **4.3** | Phân công giảng dạy: danh sách và CRUD; chọn giáo viên, môn, lớp từ dữ liệu thật; dùng `id` API cho sửa/xóa. | 3.2, 3.3, 4.1  | Hoàn thành | [#17](https://github.com/nguyenhai2510/assigment-android/issues/17); `ModuleListActivity` mở danh sách/chi tiết; `AssignmentFormActivity` nạp Giáo viên/Môn học/Lớp từ API để chọn, lưu body ba mã; sửa/xóa dùng `id` server. MockWebServer kiểm tra 5 endpoint, body/Bearer/403. `:app:testDebugUnitTest :app:assembleDebug :app:connectedDebugAndroidTest` BUILD SUCCESSFUL (21 unit + 25 Android test, Pixel 5). Chưa kiểm thử mutation live vì đăng nhập Manager gần nhất bị từ chối. |
 | **5.1** | Admin có quản lý tài khoản; User chỉ thấy thao tác Sinh viên được đặc tả. Kiểm tra menu/quyền và xử lý 403; app nộp không có đổi role giả lập. | 2.1–4.3 | Hoàn thành | [#18](https://github.com/nguyenhai2510/assigment-android/issues/18): `AccountListActivity` + GET/POST/DELETE tài khoản; menu Admin có ô Tài khoản, Manager/User không có. `:app:assembleDebug :app:testDebugUnitTest` BUILD SUCCESSFUL (23 unit); `:app:connectedDebugAndroidTest` BUILD SUCCESSFUL (25 Android test, Pixel 5), mock kiểm tra Bearer, body và 403. Chưa thử Admin live vì không có tài khoản. |
-| **5.2** | Test mapping DTO, Bearer/401, phân quyền và lỗi bằng mock; chạy luồng Manager với API thật trên Pixel 5. Ghi rõ phần Admin/User chưa thể xác minh live. | 5.1 | Bị chặn | [#19](https://github.com/nguyenhai2510/assigment-android/issues/19): 23 unit + 25 Android test qua, gồm DTO/Bearer/401/403 và menu ba role bằng mock. Login Manager live ngày 2026-12-10 trả HTTP 400 với lỗi `Tài khoản hoặc mật khẩu không chính xác!`; người dùng xác nhận chưa có tài khoản mới, nên chưa thể chạy luồng live trên Pixel 5. Admin/User cũng chưa có tài khoản live. |
-| **5.3** | Build sạch; kiểm tra không có mật khẩu/token; README đúng thực tế; kiểm tra repository và đóng issue hoàn tất trước hạn nộp. | 5.2 | Bị chặn | [#20](https://github.com/nguyenhai2510/assigment-android/issues/20): `clean :app:assembleDebug :app:testDebugUnitTest` BUILD SUCCESSFUL; README và kiểm tra credential đạt; source đã push lên `main` ở commit `9250afb`. Chờ 5.2 để kiểm tra cuối và đóng issue. |
+| **5.2** | Test mapping DTO, Bearer/401, phân quyền và lỗi bằng mock; chạy luồng Manager với API thật trên Pixel 5. Ghi rõ phần Admin/User chưa thể xác minh live. | 5.1 | Đang làm | [#19](https://github.com/nguyenhai2510/assigment-android/issues/19): 23 unit + 25 Android test qua, gồm DTO/Bearer/401/403 và menu ba role bằng mock. Ngày 2026-12-11 người dùng xác nhận tài khoản Manager đăng nhập được; chưa có bằng chứng kiểm thử độc lập luồng live trên Pixel 5. Admin/User chưa có tài khoản live. |
+| **5.3** | Build sạch; kiểm tra không có mật khẩu/token; README đúng thực tế; kiểm tra repository và đóng issue hoàn tất trước hạn nộp. | 5.2 | Đang làm | [#20](https://github.com/nguyenhai2510/assigment-android/issues/20): `clean :app:assembleDebug :app:testDebugUnitTest` BUILD SUCCESSFUL; README và kiểm tra credential đạt; source đã push lên `main` ở commit `1670c71` trước cập nhật tiến độ này. Chờ kết quả 5.2 để kiểm tra cuối và đóng issue. |
 
 ## Quy tắc thiết kế và API
 
@@ -103,3 +103,5 @@ Các thay đổi chưa commit đã có trong working tree. AI tiếp theo cần 
 | 2026-12-10 | Sprint 5.1: thêm quản lý tài khoản Admin (danh sách/cấp/thu hồi), chặn vào màn đối với Manager/User; 23 unit test và 25 Android test qua. Login Manager live thử lại trả HTTP 400; người dùng xác nhận chưa có tài khoản mới. | Hoàn thành 5.1 bằng mock/Pixel 5. 5.2 bị chặn riêng ở kiểm thử Manager live; Admin/User cũng chưa thể xác minh live. Tiếp tục phần bàn giao không phụ thuộc credential. |
 | 2026-12-10 | Sprint 5.3: `clean :app:assembleDebug :app:testDebugUnitTest` BUILD SUCCESSFUL; `:app:connectedDebugAndroidTest` 25/25 qua trên Pixel 5. Quét nguồn chính không thấy tài khoản đã cấp, mật khẩu hoặc JWT mẫu; README cập nhật; project được commit/push lên `main` (`9250afb`). | Phần build và repository đạt. Chưa đóng 5.3 vì phụ thuộc bằng chứng Manager live của 5.2. |
 | 2026-12-10 | Kiểm tra lại login Manager: API trả 400 với body `{ "error": "Tài khoản hoặc mật khẩu không chính xác!" }`. | Xác nhận blocker là thông tin đăng nhập bị từ chối, không phải lỗi mạng hoặc điều hướng Android. Cần giảng viên cấp lại/đặt lại tài khoản để tiếp tục 5.2. |
+
+| 2026-12-11 | Người dùng xác nhận tài khoản Manager đăng nhập được. Môi trường công cụ của phiên này lỗi `CreateProcessWithLogonW failed: 3`, nên chưa thể tự chạy lại ứng dụng/API trên Pixel 5. | Gỡ nguyên nhân chặn do credential theo thông tin người dùng; 5.2 chuyển sang Đang làm. Chưa đánh dấu live test hoàn thành cho tới khi có bằng chứng thao tác thực tế. |
