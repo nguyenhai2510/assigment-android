@@ -13,7 +13,7 @@
 
 ## Việc đã làm trong phiên tài liệu
 
-Bổ sung tài liệu để người mới hoặc AI mới tiếp tục theo đặc tả: SRD, SDD, quy trình, mục lục và handoff. Không thay đổi mã ứng dụng. Xác nhận danh sách và Git sau khi các file hoàn thành.
+Bổ sung tài liệu để người mới hoặc AI mới tiếp tục theo đặc tả: SRD, SDD, quy trình, mục lục và handoff. README gốc đã được viết lại thành hướng dẫn mở/chạy project, chức năng theo vai trò, mức xác minh và bản đồ tài liệu. Không thay đổi mã ứng dụng. Xác nhận Git và API trước khi tiếp tục.
 
 ## Bước tiếp theo
 

@@ -1,45 +1,82 @@
 # QLSV Android
 
-Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giảng viên cung cấp. Mục tiêu nộp **project Android Studio trước 23/12/2026**. Ứng dụng viết bằng **Java**, giao diện **XML/ViewBinding**, cấu hình Gradle dùng **Kotlin DSL**.
+Ứng dụng quản lý sinh viên cho Android Studio, viết bằng **Java**, giao diện **XML/ViewBinding** và dùng API HTTPS do giảng viên cung cấp. Gradle dùng **Kotlin DSL**. Project này là ứng dụng Android; máy chủ và cơ sở dữ liệu không nằm trong repository.
 
-> **Tài liệu dự án:** [Bắt đầu tại đây](docs/README.md) để đọc SRD, SDD, quy trình phát triển theo đặc tả và thông tin tiếp nối.
+> **Trạng thái ghi nhận ngày 22/12/2026:** Sprint 1–5 đã hoàn thành theo [kế hoạch](docs/PROJECT_PLAN.md). Lần kiểm thử ứng dụng được ghi nhận gần nhất là 11/12/2026; xem [bằng chứng và giới hạn](docs/SPRINT5_VERIFICATION.md). Trước khi tiếp tục hoặc nộp, kiểm tra lại Git, khả năng truy cập API và khả năng build trên máy nhận.
 
-> **Đọc tiến độ trước khi làm việc:** [Kế hoạch và nhật ký sprint](docs/PROJECT_PLAN.md). File này ghi việc đã làm, việc đang làm, blocker, quyết định và bằng chứng kiểm thử. AI làm việc trong repo cũng cần đọc [AGENTS.md](AGENTS.md).
+## Bắt đầu nhanh
 
-## Hiện trạng
+1. Clone [repository](https://github.com/nguyenhai2510/assigment-android) hoặc mở thư mục project này bằng Android Studio.
+2. Để Android Studio đồng bộ Gradle và cài Android SDK mà project yêu cầu. Nếu máy chưa có `local.properties`, Android Studio có thể tạo file này theo đường dẫn SDK cục bộ; file không được đưa vào Git.
+3. Khởi động máy ảo Pixel 5 hoặc một thiết bị Android tương thích (`minSdk 26`). Chọn cấu hình chạy `app`.
+4. Đăng nhập bằng tài khoản API được cấp riêng. Ứng dụng không có tài khoản mẫu hay chế độ giả lập vai trò. Thiết bị cần truy cập được API HTTPS của giảng viên.
 
-- Launcher là `LoginActivity`: đăng nhập tài khoản thật, đọc role từ JWT, vào trang chức năng theo role; hỗ trợ đổi mật khẩu và đăng xuất. Token chỉ giữ trong bộ nhớ, 401 đưa về Login.
-- Manager có hub phương án A gồm sáu ô ngang hàng. Sprint 3 đã thêm CRUD/avatar Sinh viên và Giáo viên; Lớp có tạo/xóa/phân công GVCN. Sprint 4 đã thêm danh sách, chi tiết và CRUD cho Môn học, Điểm thi và Phân công giảng dạy. Admin có thêm ô Tài khoản để xem danh sách, cấp và thu hồi tài khoản; User chỉ thấy Sinh viên.
-- Sinh viên có luồng tìm theo mã/tên, xem hồ sơ, sửa, tạo/xóa và avatar. User được sửa hồ sơ Sinh viên thuộc lớp mình (server kiểm quyền), nhưng không thể thêm/xóa và không đổi mã lớp. SĐT/email Sinh viên được phép bỏ trống. `MainActivity` thử nghiệm cũ còn trong source nhưng không còn là launcher.
-- `ApiClient` dùng URL API của thầy; `QlsvApi`/`ApiDtos`/`ApiRepository` tách HTTP khỏi màn hình.
-- [Bản mẫu Manager và luồng Sinh viên](docs/prototype/manager-student-flow.html) dùng dữ liệu minh họa, không kết nối API. Manager đã chốt bố cục **A: sáu ô chức năng trên lưới 2 cột**.
-- Build và test thành công ngày 11/12/2026: 23 unit test và 25/25 Android test trên Pixel 5 qua. [Bằng chứng kiểm thử 5.2](docs/SPRINT5_VERIFICATION.md) phân biệt test mock, API thật và thao tác UI đã xác minh.
-- [Hợp đồng API đã đối chiếu](docs/API_CONTRACT.md) ghi DTO, response GET thật của Manager, quyền và các điểm chưa xác minh.
+Có thể chạy từng bước kiểm tra từ PowerShell ở thư mục gốc:
 
-## Yêu cầu và API
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
 
-- [Swagger của giảng viên](https://nguyenminhquang-001-site1.gtempurl.com/swagger/index.html); bản JSON ở `/swagger/v1/swagger.json`.
-- Tài liệu gốc người dùng cung cấp: `D:/Download/Tài liệu đặc tả kỹ thuật QLSV_V3.docx`. Tài liệu này hiện nằm ngoài repository; các quyết định và điểm chưa rõ được ghi trong [kế hoạch](docs/PROJECT_PLAN.md).
-- API dùng JWT. Sau `POST /api/TaiKhoan/login`, các request cần `Authorization: Bearer <token>`; lớp mạng xóa token khi nhận 401 và các màn đã xác thực quay về Login. Không ghi tài khoản, mật khẩu hoặc JWT vào source.
-- Sáu module trong Swagger: **Giáo viên, Lớp, Sinh viên, Môn học, Điểm thi, Phân công giảng dạy**. Đặc tả quyền nêu rõ Admin, Manager và User cho các chức năng tài khoản/giáo viên/lớp/sinh viên; quyền ba module học vụ cần kiểm tra thêm với server.
-- Admin quản lý tài khoản; Manager không cấp tài khoản. User chỉ thấy chức năng Sinh viên và quyền sửa do server quyết định. Project nộp dùng tài khoản thật, không có chế độ giả lập role. Hiện chưa có tài khoản Admin/User để kiểm thử live; quyền và API tài khoản được kiểm tra bằng test mock.
+Lệnh thứ hai cần máy ảo/thiết bị đang chạy. Nếu Gradle sync hoặc build lỗi trên máy mới, kiểm tra SDK, JDK do Android Studio chọn và kết nối tải dependency trước khi thay đổi mã ứng dụng.
 
-## Mở và chạy project
+## Chức năng hiện có
 
-1. Mở thư mục gốc này bằng Android Studio và để Gradle sync. Android Studio sẽ tạo `local.properties` cho SDK trên máy; file này không được đưa vào Git.
-2. Chọn máy ảo Pixel 5 hoặc thiết bị Android tương thích (`minSdk 26`).
-3. Chạy cấu hình `app`, hoặc build và test bằng PowerShell: `./gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:connectedDebugAndroidTest` (cần máy ảo đang chạy cho lệnh cuối).
-
-`:app:assembleDebug :app:testDebugUnitTest` và `:app:connectedDebugAndroidTest` đã báo `BUILD SUCCESSFUL` ngày 11/12/2026 (23 unit, 25 Android test). MockWebServer kiểm tra DTO, Bearer/401/403, quyền và CRUD. Manager đã đăng nhập thật trên Pixel 5: sáu module tải dữ liệu; luồng Sinh viên tìm/xem/sửa liên hệ/xóa, CRUD Môn học/Điểm thi/Phân công giảng dạy, sửa/xóa Giáo viên, phân công GVCN/xóa Lớp và đăng xuất được kiểm tra với API thật. Dữ liệu thử đã dọn; [bằng chứng và giới hạn](docs/SPRINT5_VERIFICATION.md) ghi rõ. UI tạo mới Giáo viên/Sinh viên/Lớp và chọn ảnh đại diện chưa chạy live trong phiên 5.2; API của các chức năng này đã được kiểm tra trực tiếp ở Sprint 3. Admin/User chưa có tài khoản live. Không dùng tài khoản Manager để kiểm thử đổi mật khẩu live nhằm giữ thông tin đăng nhập đã được cấp.
-
-## Cấu trúc và bàn giao
-
-| Vị trí | Mục đích |
+| Vai trò | Giao diện và thao tác ứng dụng |
 | --- | --- |
-| `app/src/main/java/com/example/qlsv/` | Android Java: các Activity của Sprint 2, adapter danh sách và lớp `api/`; `MainActivity` thử cũ không còn được điều hướng tới. |
-| `app/src/main/res/layout/` | Giao diện XML hiện có. |
-| `docs/PROJECT_PLAN.md` | Kế hoạch sprint, trạng thái và nhật ký bàn giao; đọc đầu tiên khi tiếp tục. |
-| `docs/prototype/` | Bản mẫu giao diện đã duyệt, chỉ để tham chiếu. |
-| `.agents/skills/ui-ux-pro-max/` | Skill tra cứu thiết kế và khả năng sử dụng giao diện. |
+| **Manager** | Trang chính dạng lưới 2 cột với sáu chức năng: Giáo viên, Lớp, Sinh viên, Môn học, Điểm thi và Phân công giảng dạy. Có các luồng danh sách/chi tiết và thao tác theo từng module; không có quản lý tài khoản. |
+| **Admin** | Các chức năng như Manager và thêm Tài khoản để xem, cấp, thu hồi tài khoản. Quyền thực tế vẫn do API kiểm tra. |
+| **User** | Trang chính chỉ hiện Sinh viên; có luồng xem và sửa hồ sơ theo phạm vi mà API cho phép, không có tạo/xóa. |
 
-**Trạng thái bàn giao:** Sprint 1–5 đã hoàn thành theo [kế hoạch](docs/PROJECT_PLAN.md). Nộp thư mục project Android Studio từ nhánh `main`; trên máy nhận, mở thư mục gốc, để Gradle sync rồi chạy cấu hình `app`. File `local.properties` và thư mục build được tạo trên từng máy và không cần nộp. Các giới hạn kiểm thử Admin/User và một số thao tác UI được ghi trong [biên bản 5.2](docs/SPRINT5_VERIFICATION.md).
+Ứng dụng mở ở `LoginActivity`, đọc vai trò từ JWT để điều hướng, hỗ trợ đổi mật khẩu và đăng xuất. Token được giữ trong bộ nhớ phiên; phản hồi 401 làm mất phiên và đưa người dùng về màn đăng nhập. Việc hiện/ẩn nút trên app hỗ trợ điều hướng, còn server quyết định quyền cuối cùng.
+
+Các thao tác chính theo module:
+
+- **Giáo viên, Sinh viên:** danh sách, tìm kiếm, chi tiết, tạo/sửa/xóa và ảnh đại diện. User chỉ có luồng sửa Sinh viên trong phạm vi server cho phép.
+- **Lớp:** danh sách, tạo/xóa và phân công giáo viên chủ nhiệm; API hiện không có thao tác sửa thông tin lớp tổng quát.
+- **Môn học:** danh sách, chi tiết và CRUD theo mã môn học.
+- **Điểm thi:** danh sách, chi tiết và CRUD theo cặp mã Sinh viên–Môn học; điểm có thể để trống theo hợp đồng API.
+- **Phân công giảng dạy:** danh sách, chi tiết và CRUD; sửa/xóa dùng `id` do server cấp.
+- **Tài khoản:** xem danh sách, cấp và thu hồi, chỉ dành cho Admin trong giao diện.
+
+Ma trận yêu cầu, quyền và tiêu chí nghiệm thu nằm trong [SRD](docs/SRD.md). Endpoint, DTO và các điểm chưa xác minh nằm trong [API contract](docs/API_CONTRACT.md). [Swagger của giảng viên](https://nguyenminhquang-001-site1.gtempurl.com/swagger/index.html) là nguồn tham khảo API trực tiếp; trạng thái server có thể thay đổi.
+
+## Mức độ xác minh
+
+| Bằng chứng | Kết quả đã ghi nhận | Giới hạn |
+| --- | --- | --- |
+| Build và kiểm thử tự động ngày 11/12/2026 | Build sạch thành công; 23 unit test và 25/25 Android test trên Pixel 5. | Test với mock không chứng minh mọi quyền hay thao tác trên server thật. |
+| API thật với Manager | Đăng nhập, sáu danh sách và các thao tác thử được ghi trong [biên bản 5.2](docs/SPRINT5_VERIFICATION.md). | Kết quả phản ánh server tại thời điểm kiểm tra. |
+| Giao diện thật với Manager trên Pixel 5 | Mở sáu module; tìm/xem/sửa liên hệ/xóa Sinh viên; CRUD Môn học, Điểm thi, Phân công giảng dạy; sửa/xóa Giáo viên; phân công GVCN/xóa Lớp; đăng xuất. | UI tạo mới Sinh viên/Giáo viên/Lớp và chọn/upload avatar chưa được thử live trong phiên 5.2. |
+| Admin và User | Điều hướng, quyền và một số lời gọi được kiểm tra bằng test mock. | Chưa có tài khoản thật để kiểm thử hai vai trò trên API live. |
+
+Dữ liệu thử của phiên kiểm thử live đã được dọn theo biên bản. Chức năng đổi mật khẩu đã có giao diện và test liên quan nhưng chưa được thử live bằng tài khoản được cấp. Không coi prototype hoặc kiểm thử mock là bằng chứng thao tác thật.
+
+## Cấu trúc project
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `app/src/main/java/com/example/qlsv/` | Activity, adapter và helper giao diện. `LoginActivity` là launcher; `MainActivity` thử nghiệm cũ còn trong source nhưng không phải điểm khởi chạy. |
+| `app/src/main/java/com/example/qlsv/api/` | Retrofit client, endpoint, repository, DTO, JWT/session và xử lý lỗi HTTP. |
+| `app/src/main/res/layout/` | Giao diện XML được dùng qua ViewBinding. |
+| `app/src/test/` | Unit test và MockWebServer. |
+| `app/src/androidTest/` | Kiểm thử giao diện trên thiết bị. |
+| `docs/` | Yêu cầu, thiết kế, hợp đồng API, kế hoạch và bằng chứng. |
+| `docs/prototype/` | Bản mẫu UI dùng dữ liệu minh họa; không gọi API. |
+
+Thiết kế hiện thực và luồng dữ liệu được mô tả trong [SDD](docs/SDD.md).
+
+## Đọc tài liệu và tiếp tục phát triển
+
+- [Mục lục tài liệu](docs/README.md): thứ tự đọc và nguồn sự thật khi tài liệu khác nhau.
+- [SRD](docs/SRD.md): yêu cầu, vai trò, phạm vi và tiêu chí nghiệm thu.
+- [SDD](docs/SDD.md): kiến trúc hiện có, luồng phiên, điều hướng và các quyết định thiết kế.
+- [Quy trình theo đặc tả](docs/SPEC_DRIVEN_WORKFLOW.md): cập nhật yêu cầu → thiết kế/API → mã/test → bằng chứng/tiến độ.
+- [Kế hoạch sprint](docs/PROJECT_PLAN.md) và [thông tin tiếp nối](docs/CONTINUATION.md): trạng thái được ghi nhận, việc cần kiểm tra trước khi làm.
+- [AGENTS.md](AGENTS.md): hướng dẫn dành cho AI làm việc trong repository.
+
+Tài liệu kỹ thuật gốc của giảng viên ở `D:/Download/Tài liệu đặc tả kỹ thuật QLSV_V3.docx`, ngoài repository. Khi thay đổi chức năng hoặc quyền, đối chiếu tài liệu gốc, Swagger, hành vi API và mã hiện tại; ghi rõ điều đã xác minh và điều còn giả định. Không đưa tài khoản, mật khẩu, JWT hoặc dữ liệu cá nhân thật vào source, test, tài liệu hay issue.
+
+## Bàn giao project
+
+Phạm vi người dùng đã chốt là **project Android Studio**, không phải báo cáo Word. Mốc nộp đã thông báo là **23/12/2026**. Người nhận có thể clone nhánh `main`, mở thư mục gốc bằng Android Studio, đồng bộ Gradle rồi chạy cấu hình `app`. `local.properties`, thư mục `build/` và các file máy cá nhân được tạo trên từng máy, không cần đưa vào bản nộp. Trước khi trình bày theo vai trò Admin/User, cần có tài khoản thật để xác minh riêng trên server.
