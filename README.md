@@ -30,7 +30,7 @@ Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giả
 
 `:app:assembleDebug :app:testDebugUnitTest` và `:app:connectedDebugAndroidTest` đã báo `BUILD SUCCESSFUL` ngày 11/12/2026 (23 unit, 25 Android test). MockWebServer kiểm tra DTO, Bearer/401/403, quyền và CRUD. Manager đã đăng nhập thật trên Pixel 5: sáu module tải dữ liệu; luồng Sinh viên tìm/xem/sửa liên hệ/xóa, CRUD Môn học/Điểm thi/Phân công giảng dạy, sửa/xóa Giáo viên, phân công GVCN/xóa Lớp và đăng xuất được kiểm tra với API thật. Dữ liệu thử đã dọn; [bằng chứng và giới hạn](docs/SPRINT5_VERIFICATION.md) ghi rõ. UI tạo mới Giáo viên/Sinh viên/Lớp và chọn ảnh đại diện chưa chạy live trong phiên 5.2; API của các chức năng này đã được kiểm tra trực tiếp ở Sprint 3. Admin/User chưa có tài khoản live. Không dùng tài khoản Manager để kiểm thử đổi mật khẩu live nhằm giữ thông tin đăng nhập đã được cấp.
 
-## Cấu trúc và cách tiếp tục
+## Cấu trúc và bàn giao
 
 | Vị trí | Mục đích |
 | --- | --- |
@@ -40,4 +40,4 @@ Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giả
 | `docs/prototype/` | Bản mẫu giao diện đã duyệt, chỉ để tham chiếu. |
 | `.agents/skills/ui-ux-pro-max/` | Skill tra cứu thiết kế và khả năng sử dụng giao diện. |
 
-**Bước kế tiếp:** Hoàn tất xác minh Sprint 5 theo [kế hoạch](docs/PROJECT_PLAN.md), đặc biệt luồng Manager với API thật trên Pixel 5. Sprint 1–4 đã hoàn thành theo tiêu chí hiện tại; trước khi bàn giao cần kiểm thử thêm thao tác mutation từ UI thật trên Pixel 5.
+**Trạng thái bàn giao:** Sprint 1–5 đã hoàn thành theo [kế hoạch](docs/PROJECT_PLAN.md). Nộp thư mục project Android Studio từ nhánh `main`; trên máy nhận, mở thư mục gốc, để Gradle sync rồi chạy cấu hình `app`. File `local.properties` và thư mục build được tạo trên từng máy và không cần nộp. Các giới hạn kiểm thử Admin/User và một số thao tác UI được ghi trong [biên bản 5.2](docs/SPRINT5_VERIFICATION.md).
