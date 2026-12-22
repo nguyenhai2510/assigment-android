@@ -11,7 +11,7 @@ Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giả
 - Sinh viên có luồng tìm theo mã/tên, xem hồ sơ, sửa, tạo/xóa và avatar. User được sửa hồ sơ Sinh viên thuộc lớp mình (server kiểm quyền), nhưng không thể thêm/xóa và không đổi mã lớp. SĐT/email Sinh viên được phép bỏ trống. `MainActivity` thử nghiệm cũ còn trong source nhưng không còn là launcher.
 - `ApiClient` dùng URL API của thầy; `QlsvApi`/`ApiDtos`/`ApiRepository` tách HTTP khỏi màn hình.
 - [Bản mẫu Manager và luồng Sinh viên](docs/prototype/manager-student-flow.html) dùng dữ liệu minh họa, không kết nối API. Manager đã chốt bố cục **A: sáu ô chức năng trên lưới 2 cột**.
-- Build và test thành công ngày 10/12/2026: 23 unit test và 25 Android test trên Pixel 5 qua. [Kế hoạch và bằng chứng](docs/PROJECT_PLAN.md) phân biệt test mock, API thật và thao tác UI đã xác minh.
+- Build và test thành công ngày 11/12/2026: 23 unit test và 25/25 Android test trên Pixel 5 qua. [Bằng chứng kiểm thử 5.2](docs/SPRINT5_VERIFICATION.md) phân biệt test mock, API thật và thao tác UI đã xác minh.
 - [Hợp đồng API đã đối chiếu](docs/API_CONTRACT.md) ghi DTO, response GET thật của Manager, quyền và các điểm chưa xác minh.
 
 ## Yêu cầu và API
@@ -28,7 +28,7 @@ Project Android Studio cho ứng dụng quản lý sinh viên dùng API do giả
 2. Chọn máy ảo Pixel 5 hoặc thiết bị Android tương thích (`minSdk 26`).
 3. Chạy cấu hình `app`, hoặc build và test bằng PowerShell: `./gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:connectedDebugAndroidTest` (cần máy ảo đang chạy cho lệnh cuối).
 
-`:app:assembleDebug :app:testDebugUnitTest` và `:app:connectedDebugAndroidTest` đã báo `BUILD SUCCESSFUL` ngày 10/12/2026 (23 unit, 25 Android test). CRUD cả ba module học vụ và tài khoản đã kiểm tra bằng MockWebServer. Ngày 11/12/2026 người dùng xác nhận tài khoản Manager đăng nhập được; cần chạy lại luồng Manager và mutation học vụ trực tiếp trên Pixel 5 để ghi bằng chứng. Lần kiểm tra tự động trước đó (10/12) trả HTTP 400. Trước đó các màn danh sách/chi tiết đã chạy trên Pixel 5; CRUD và upload Sprint 3 đã thử trực tiếp với API thật bằng bản ghi tạm, sau đó xóa và xác nhận GET 404. Toàn bộ thao tác mutation từ UI trên Pixel 5 chưa được kiểm thử live. Admin/User chưa có tài khoản live. Không dùng tài khoản Manager để kiểm thử đổi mật khẩu live nhằm giữ thông tin đăng nhập đã được cấp.
+`:app:assembleDebug :app:testDebugUnitTest` và `:app:connectedDebugAndroidTest` đã báo `BUILD SUCCESSFUL` ngày 11/12/2026 (23 unit, 25 Android test). MockWebServer kiểm tra DTO, Bearer/401/403, quyền và CRUD. Manager đã đăng nhập thật trên Pixel 5: sáu module tải dữ liệu; luồng Sinh viên tìm/xem/sửa liên hệ/xóa, CRUD Môn học/Điểm thi/Phân công giảng dạy, sửa/xóa Giáo viên, phân công GVCN/xóa Lớp và đăng xuất được kiểm tra với API thật. Dữ liệu thử đã dọn; [bằng chứng và giới hạn](docs/SPRINT5_VERIFICATION.md) ghi rõ. UI tạo mới Giáo viên/Sinh viên/Lớp và chọn ảnh đại diện chưa chạy live trong phiên 5.2; API của các chức năng này đã được kiểm tra trực tiếp ở Sprint 3. Admin/User chưa có tài khoản live. Không dùng tài khoản Manager để kiểm thử đổi mật khẩu live nhằm giữ thông tin đăng nhập đã được cấp.
 
 ## Cấu trúc và cách tiếp tục
 

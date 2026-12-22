@@ -1,6 +1,6 @@
 # Kiểm thử SubSprint 5.2
 
-> Trạng thái 2026-12-11: **Đang làm**. Người dùng xác nhận tài khoản Manager đăng nhập được. Chưa có bằng chứng chạy lại ứng dụng và API thật trên Pixel 5 trong phiên này vì môi trường công cụ Windows lỗi `CreateProcessWithLogonW failed: 3`. Không ghi tài khoản, mật khẩu hoặc token vào file này.
+> Trạng thái 2026-12-11: **Hoàn thành theo điều kiện 5.2 trong kế hoạch**. Đã chạy app với tài khoản Manager thật trên Pixel 5 và kiểm tra dữ liệu từ API. Admin/User chỉ có bằng chứng mock vì chưa có tài khoản thật. Không ghi tài khoản, mật khẩu hoặc token vào file này.
 
 ## Bằng chứng đã có trước phiên này
 
@@ -17,23 +17,29 @@
 - Đã xóa mọi bản ghi thử. GET chi tiết Giáo viên, Sinh viên, Môn học, Điểm thi và Phân công giảng dạy trả 404; Lớp thử không còn trong danh sách. API không có GET chi tiết Lớp (route đó trả 405).
 - Chạy lại `clean :app:assembleDebug :app:testDebugUnitTest`: BUILD SUCCESSFUL, 23 unit test, 0 lỗi.
 
-Kết quả trên được gọi trực tiếp qua API. Các thao tác UI trên Pixel 5 ở bảng dưới vẫn cần chạy.
+Kết quả ở mục này được gọi trực tiếp qua API. Bảng dưới ghi riêng các thao tác đã chạy trên app Pixel 5.
 
 ## Luồng cần xác minh trên Pixel 5 với Manager
 
 | Bước | Thao tác và kết quả cần thấy | Kết quả |
 | --- | --- | --- |
-| 1 | Chạy app, đăng nhập bằng tài khoản Manager được cấp; mở hub sáu chức năng, không thấy quản lý tài khoản. | Chưa chạy |
-| 2 | Mở từng danh sách Sinh viên, Giáo viên, Lớp, Môn học, Điểm thi, Phân công giảng dạy; dữ liệu tải từ API, không lỗi giải mã hoặc văng app. | Chưa chạy |
-| 3 | Tìm một Sinh viên bằng mã/tên, mở hồ sơ, sửa SĐT/email trên bản ghi thử; tải lại và thấy giá trị mới. | Chưa chạy |
-| 4 | Với dữ liệu thử riêng, tạo/xem/sửa/xóa Giáo viên và Sinh viên; kiểm tra upload avatar, ảnh hiển thị sau tải lại. | Chưa chạy |
-| 5 | Tạo Lớp thử và phân công GVCN bằng Giáo viên thử; tải lại thấy mã GVCN, sau đó dọn Lớp. | Chưa chạy |
-| 6 | Tạo/xem/sửa/xóa Môn học thử. Tạo/xem/sửa/xóa Điểm thi theo cặp Sinh viên–Môn học thử; kiểm tra điểm lần 2 để trống nếu API cho phép. | Chưa chạy |
-| 7 | Tạo/xem/sửa/xóa Phân công giảng dạy với Giáo viên, Môn học và Lớp thử; màn hình dùng id do server cấp khi sửa/xóa. | Chưa chạy |
-| 8 | Dọn bản ghi thử theo thứ tự phụ thuộc: Phân công giảng dạy, Điểm thi, Sinh viên, Lớp, Môn học, Giáo viên. Tải lại danh sách để xác nhận đã xóa. | Chưa chạy |
-| 9 | Đăng xuất và xác nhận trở về màn đăng nhập. | Chưa chạy |
+| 1 | Chạy app, đăng nhập bằng tài khoản Manager được cấp; mở hub sáu chức năng, không thấy quản lý tài khoản. | Đạt: đăng nhập trên Pixel 5 vào `HomeActivity`, thấy sáu chức năng và không có ô Tài khoản. |
+| 2 | Mở từng danh sách Sinh viên, Giáo viên, Lớp, Môn học, Điểm thi, Phân công giảng dạy; dữ liệu tải từ API, không lỗi giải mã hoặc văng app. | Đạt: đã mở đủ sáu màn; dữ liệu hiện trong danh sách, không thấy lỗi tải hoặc văng app. |
+| 3 | Tìm một Sinh viên bằng mã/tên, mở hồ sơ, sửa SĐT/email trên bản ghi thử; tải lại và thấy giá trị mới. | Đạt: tìm theo mã, mở hồ sơ, sửa SĐT/email từ UI; GET API xác nhận cả hai giá trị; xóa từ UI và GET trả 404. |
+| 4 | Với dữ liệu thử riêng, tạo/xem/sửa/xóa Giáo viên và Sinh viên; kiểm tra upload avatar, ảnh hiển thị sau tải lại. | Một phần: Giáo viên sửa SĐT/xóa từ UI, Sinh viên sửa liên hệ/xóa từ UI; tạo mới và upload avatar chưa thử từ UI trong phiên này. Tạo qua API và upload qua API ở Sprint 3 đã có bằng chứng riêng. |
+| 5 | Tạo Lớp thử và phân công GVCN bằng Giáo viên thử; tải lại thấy mã GVCN, sau đó dọn Lớp. | Một phần: Lớp tạo qua API; phân công GVCN và xóa từ UI, GET danh sách xác nhận mã GVCN rồi không còn Lớp thử. Chưa thử tạo Lớp từ UI. |
+| 6 | Tạo/xem/sửa/xóa Môn học thử. Tạo/xem/sửa/xóa Điểm thi theo cặp Sinh viên–Môn học thử; kiểm tra điểm lần 2 để trống nếu API cho phép. | Đạt: cả Môn học và Điểm thi đã CRUD từ UI; GET xác nhận giá trị sửa, điểm lần 2 null khi tạo và 9 sau sửa; GET sau xóa 404. |
+| 7 | Tạo/xem/sửa/xóa Phân công giảng dạy với Giáo viên, Môn học và Lớp thử; màn hình dùng id do server cấp khi sửa/xóa. | Đạt: chọn ba danh mục từ API, tạo từ UI; sửa Môn học qua id server 1028; GET xác nhận, xóa từ UI và GET 404. |
+| 8 | Dọn bản ghi thử theo thứ tự phụ thuộc: Phân công giảng dạy, Điểm thi, Sinh viên, Lớp, Môn học, Giáo viên. Tải lại danh sách để xác nhận đã xóa. | Đạt: 13/13 GET chi tiết bản ghi thử trả 404; hai Lớp thử không còn trong GET danh sách. |
+| 9 | Đăng xuất và xác nhận trở về màn đăng nhập. | Đạt: `HomeActivity` chuyển về `LoginActivity`. |
 
 Chỉ thao tác trên bản ghi thử do nhóm tạo và nhận diện rõ. Nếu API từ chối một bước, ghi HTTP, thông báo trên màn hình, endpoint và dữ liệu thử liên quan; không suy đoán là đã thành công. Không đăng token hoặc dữ liệu cá nhân vào issue/screenshot.
+
+## Giới hạn đã ghi nhận
+
+- Build và test chạy trên mã ứng dụng commit `2c3677c`: `clean :app:assembleDebug :app:testDebugUnitTest` thành công (23 unit test), `:app:connectedDebugAndroidTest` thành công (25/25 Android test trên Pixel 5).
+- UI tạo mới Giáo viên, Sinh viên, Lớp và chọn/upload avatar chưa chạy live trong phiên này. Hợp đồng API của các chức năng này đã được kiểm tra trực tiếp ở Sprint 3; phần form có test mock. Đây là phạm vi kiểm tra mở rộng, không phải điều kiện đóng 5.2 trong `docs/PROJECT_PLAN.md`.
+- Không có tài khoản Admin/User thật để kiểm tra hai role trên server; phân quyền và lỗi 403/401 đã được kiểm tra bằng mock, Manager thật nhận 403 ở danh sách tài khoản.
 
 ## Điều kiện đóng 5.2
 
