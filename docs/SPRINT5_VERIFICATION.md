@@ -9,6 +9,16 @@
 - MockWebServer kiểm tra DTO, route, body, Bearer, 400/401/403/404; Android test kiểm tra menu theo ba role và form học vụ. Đây là bằng chứng mock, chưa thay cho kiểm thử API thật.
 - Admin và User chưa có tài khoản thật; không ghi nhận hai role này là đã kiểm thử live.
 
+## API thật đã kiểm tra ngày 2026-12-11
+
+- Đăng nhập Manager trả HTTP 200; sáu danh sách Sinh viên, Giáo viên, Lớp, Môn học, Điểm thi và Phân công giảng dạy trả 200. Danh sách tài khoản trả 403 đúng quyền Manager.
+- Tạo, đọc, sửa, xóa Môn học thử thành công; sau xóa không còn bản ghi.
+- Tạo dữ liệu tạm riêng cho Giáo viên, Lớp, Sinh viên, Môn học; phân công GVCN trả 200. Tạo/đọc/sửa/xóa Điểm thi và Phân công giảng dạy đều trả 200. Điểm lần 2 để trống khi tạo và cập nhật thành 9 khi sửa đã được GET xác nhận. Phân công giảng dạy dùng id do API cấp.
+- Đã xóa mọi bản ghi thử. GET chi tiết Giáo viên, Sinh viên, Môn học, Điểm thi và Phân công giảng dạy trả 404; Lớp thử không còn trong danh sách. API không có GET chi tiết Lớp (route đó trả 405).
+- Chạy lại `clean :app:assembleDebug :app:testDebugUnitTest`: BUILD SUCCESSFUL, 23 unit test, 0 lỗi.
+
+Kết quả trên được gọi trực tiếp qua API. Các thao tác UI trên Pixel 5 ở bảng dưới vẫn cần chạy.
+
 ## Luồng cần xác minh trên Pixel 5 với Manager
 
 | Bước | Thao tác và kết quả cần thấy | Kết quả |
