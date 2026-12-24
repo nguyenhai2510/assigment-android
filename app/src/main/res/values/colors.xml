@@ -2,11 +2,45 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="qlsv_primary">#175CD3</color>
-    <color name="qlsv_text">#17243A</color>
-    <color name="qlsv_muted">#65758B</color>
-    <color name="qlsv_background">#F7F9FC</color>
-    <color name="qlsv_soft_blue">#EEF4FF</color>
-    <color name="qlsv_border">#CFDAEB</color>
-    <color name="qlsv_danger">#B42318</color>
+
+    <!-- Core Modern Academic Blue Palette -->
+    <color name="qlsv_primary">#1E3A8A</color>
+    <color name="qlsv_primary_dark">#172E6E</color>
+    <color name="qlsv_primary_accent">#2563EB</color>
+    <color name="qlsv_text">#0F172A</color>
+    <color name="qlsv_text_secondary">#334155</color>
+    <color name="qlsv_muted">#64748B</color>
+    <color name="qlsv_background">#F4F7FB</color>
+    <color name="qlsv_surface_subtle">#F8FAFC</color>
+    <color name="qlsv_soft_blue">#EFF6FF</color>
+    <color name="qlsv_border">#DCE4F0</color>
+    <color name="qlsv_divider">#EEF2F7</color>
+
+    <!-- Semantic Status Colors -->
+    <color name="qlsv_danger">#DC2626</color>
+    <color name="qlsv_danger_soft">#FEF2F2</color>
+    <color name="qlsv_danger_border">#FCA5A5</color>
+    <color name="qlsv_success">#047857</color>
+    <color name="qlsv_success_soft">#ECFDF5</color>
+
+    <!-- Hero Glass Overlays -->
+    <color name="qlsv_hero_subtitle">#DBEAFE</color>
+    <color name="qlsv_hero_glass_fill">#24FFFFFF</color>
+    <color name="qlsv_hero_glass_stroke">#38FFFFFF</color>
+
+    <!-- 7 Module Tonal Colors -->
+    <color name="module_teacher_bg">#EFF6FF</color>
+    <color name="module_teacher_fg">#1D4ED8</color>
+    <color name="module_class_bg">#EEF2FF</color>
+    <color name="module_class_fg">#4338CA</color>
+    <color name="module_student_bg">#F0FDFA</color>
+    <color name="module_student_fg">#0F766E</color>
+    <color name="module_subject_bg">#FFFBEB</color>
+    <color name="module_subject_fg">#B45309</color>
+    <color name="module_grade_bg">#ECFDF5</color>
+    <color name="module_grade_fg">#047857</color>
+    <color name="module_assignment_bg">#F5F3FF</color>
+    <color name="module_assignment_fg">#6D28D9</color>
+    <color name="module_account_bg">#F1F5F9</color>
+    <color name="module_account_fg">#334155</color>
 </resources>

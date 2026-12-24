@@ -33,10 +33,12 @@
         <activity android:name=".StudentDetailActivity" android:exported="false" />
         <activity android:name=".StudentListActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ModuleListActivity" android:exported="false" />
-        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" android:theme="@style/Theme.Qlsv.Hero" />
         <activity
             android:name=".LoginActivity"
             android:exported="true"
+            android:theme="@style/Theme.Qlsv.Hero"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
