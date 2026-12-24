@@ -1,33 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Qlsv.Card"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="18dp"
-    app:cardElevation="0dp"
-    app:strokeColor="@color/qlsv_border"
-    app:strokeWidth="1dp">
+    app:cardElevation="1dp">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_vertical"
         android:orientation="vertical"
         android:padding="15dp">
+
+        <FrameLayout
+            android:id="@+id/iconBox"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_icon_box">
+            <ImageView
+                android:id="@+id/ivModuleIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_student" />
+        </FrameLayout>
+
         <TextView
             android:id="@+id/tvModuleTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
             android:textColor="@color/qlsv_text"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold" />
+
         <TextView
             android:id="@+id/tvModuleSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="3dp"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textColor="@color/qlsv_muted"
             android:textSize="12sp" />
     </LinearLayout>
